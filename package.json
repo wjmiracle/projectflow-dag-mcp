@@ -1,0 +1,26 @@
+{
+  "name": "projectflow-dag-mcp",
+  "version": "2.2.1",
+  "private": true,
+  "description": "Cross-agent ProjectFlow extension distribution",
+  "license": "MIT",
+  "author": "wjmiracle",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wjmiracle/projectflow-dag-mcp.git"
+  },
+  "homepage": "https://github.com/wjmiracle/projectflow-dag-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/wjmiracle/projectflow-dag-mcp/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["mcp", "ai-agent", "dag", "task-orchestration", "antigravity", "gemini-cli", "codex", "claude"],
+  "scripts": {
+    "build": "npm --prefix projectflow-mcp run build",
+    "check": "npm --prefix projectflow-mcp run check && node scripts/validate-release.js",
+    "test": "npm --prefix projectflow-mcp test && node scripts/validate-release.js",
+    "pack": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1"
+  }
+}

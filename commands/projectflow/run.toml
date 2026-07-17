@@ -1,0 +1,7 @@
+description = "Execute or resume a ProjectFlow graph automatically"
+
+prompt = """
+Use the projectflow MCP server to execute the ProjectFlow graph at this path: {{args}}
+
+Call get_execution_protocol first and obey the returned protocol. Load the graph, report its current status, then run in automatic mode until every node is done or a node requires external user input. Do not ask whether to continue after each successful node.
+"""

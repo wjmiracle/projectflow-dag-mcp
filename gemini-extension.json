@@ -1,0 +1,13 @@
+{
+  "name": "projectflow-dag-mcp",
+  "version": "2.2.1",
+  "description": "Cross-agent DAG execution, verification and progress coordination for software projects",
+  "mcpServers": {
+    "projectflow": {
+      "command": "node",
+      "args": ["${extensionPath}${/}dist${/}projectflow-mcp.cjs"],
+      "cwd": "${workspacePath}"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

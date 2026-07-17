@@ -1,0 +1,29 @@
+{
+  "name": "projectflow-dag-mcp-server",
+  "version": "2.2.1",
+  "description": "ProjectFlow MCP Server - 极简工程图状态管理",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wjmiracle/projectflow-dag-mcp.git",
+    "directory": "projectflow-mcp"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check project-store.js && node --check execution-protocol.js",
+    "build": "esbuild server.js --bundle --platform=node --format=cjs --target=node20 --outfile=../dist/projectflow-mcp.cjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "projectflow-dag-mcp": "file:..",
+    "zod": "^3.25.28"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

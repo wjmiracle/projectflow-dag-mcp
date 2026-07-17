@@ -1,0 +1,4 @@
+interface:
+  display_name: "ProjectFlow Execute"
+  short_description: "Execute validated ProjectFlow DAG tasks with MCP"
+  default_prompt: "Use $projectflow-execute to run this ProjectFlow graph through its MCP server."

@@ -1,0 +1,128 @@
+{
+  "$schema": "../projectflow.schema.json",
+  "schemaVersion": 2,
+  "name": "ProjectFlow 教程：本地待办清单",
+  "workspace": "D:/Projects/projectflow-todo-demo",
+  "nodes": [
+    {
+      "id": "1",
+      "title": "初始化 Vite 项目",
+      "description": "创建 Vanilla JavaScript Vite 项目，安装依赖，配置 Vitest、jsdom 以及统一运行测试和构建的 verify 脚本",
+      "acceptanceCriteria": ["package.json 包含 dev、build、test 和 verify 脚本", "npm run build 能生成 dist 目录"],
+      "verification": {"command": "npm run build", "expected": "exit code 0"},
+      "status": "pending",
+      "icon": "📦",
+      "dependencies": []
+    },
+    {
+      "id": "2",
+      "title": "定义任务数据模型",
+      "description": "实现任务对象结构与增删改查纯函数，字段包含 id、title、completed 和 createdAt",
+      "acceptanceCriteria": ["空标题会被拒绝", "新增任务生成唯一 id", "操作函数不直接修改输入数组"],
+      "verification": {"command": "npm run build", "expected": "exit code 0"},
+      "status": "pending",
+      "icon": "🧱",
+      "dependencies": ["1"]
+    },
+    {
+      "id": "3",
+      "title": "搭建页面结构",
+      "description": "创建标题、任务输入表单、筛选栏、任务列表、统计区域和空状态的语义化 HTML",
+      "acceptanceCriteria": ["输入框和提交按钮可通过键盘访问", "页面包含全部任务、进行中、已完成三个筛选按钮"],
+      "verification": {"command": "npm run build", "expected": "exit code 0"},
+      "status": "pending",
+      "icon": "🧩",
+      "dependencies": ["1"]
+    },
+    {
+      "id": "4",
+      "title": "实现任务列表渲染",
+      "description": "根据任务数据渲染复选框、标题和删除按钮，并正确显示空列表状态",
+      "acceptanceCriteria": ["每条任务都能显示完成状态", "列表为空时显示引导文案", "渲染时对用户文本进行安全处理"],
+      "verification": {"command": "npm run build", "expected": "exit code 0"},
+      "status": "pending",
+      "icon": "🖼️",
+      "dependencies": ["2", "3"]
+    },
+    {
+      "id": "5",
+      "title": "实现新增任务",
+      "description": "绑定表单提交事件，校验输入内容，新增任务后刷新列表并清空输入框",
+      "acceptanceCriteria": ["按 Enter 可以新增任务", "纯空格内容不会生成任务", "新增后统计数量立即更新"],
+      "verification": {"command": "npm run build", "expected": "exit code 0"},
+      "status": "pending",
+      "icon": "➕",
+      "dependencies": ["4"]
+    },
+    {
+      "id": "6",
+      "title": "实现完成与删除",
+      "description": "为任务复选框和删除按钮绑定事件，实现切换完成状态和删除指定任务",
+      "acceptanceCriteria": ["点击复选框立即切换完成状态", "删除只影响目标任务", "操作后列表和计数保持一致"],
+      "verification": {"command": "npm run build", "expected": "exit code 0"},
+      "status": "pending",
+      "icon": "✅",
+      "dependencies": ["4"]
+    },
+    {
+      "id": "7",
+      "title": "实现筛选与统计",
+      "description": "实现全部、进行中、已完成筛选，并显示剩余任务数和当前筛选状态",
+      "acceptanceCriteria": ["三个筛选结果正确", "当前筛选按钮具有可见选中态", "剩余数量只统计未完成任务"],
+      "verification": {"command": "npm run build", "expected": "exit code 0"},
+      "status": "pending",
+      "icon": "🔎",
+      "dependencies": ["5", "6"]
+    },
+    {
+      "id": "8",
+      "title": "接入本地持久化",
+      "description": "使用 localStorage 保存任务列表，并在页面加载时恢复有效数据和处理损坏数据",
+      "acceptanceCriteria": ["刷新页面后任务仍然存在", "增删改操作都会更新存储", "损坏的存储内容不会导致页面崩溃"],
+      "verification": {"command": "npm run build", "expected": "exit code 0"},
+      "status": "pending",
+      "icon": "💾",
+      "dependencies": ["5", "6"]
+    },
+    {
+      "id": "9",
+      "title": "完善响应式样式",
+      "description": "实现清晰的桌面和移动端布局、任务完成态、按钮反馈、空状态与焦点样式",
+      "acceptanceCriteria": ["宽度 375px 时没有横向滚动", "键盘焦点清晰可见", "已完成任务与未完成任务易于区分"],
+      "verification": {"command": "npm run build", "expected": "exit code 0"},
+      "status": "pending",
+      "icon": "🎨",
+      "dependencies": ["3", "7"]
+    },
+    {
+      "id": "10",
+      "title": "编写逻辑单元测试",
+      "description": "为任务数据操作、筛选和 localStorage 异常恢复编写 Vitest 测试",
+      "acceptanceCriteria": ["覆盖新增、切换、删除和筛选", "覆盖空标题与损坏存储边界情况", "测试可重复执行"],
+      "verification": {"command": "npm test", "expected": "all tests passed，exit code 0"},
+      "status": "pending",
+      "icon": "🧪",
+      "dependencies": ["7", "8"]
+    },
+    {
+      "id": "11",
+      "title": "执行浏览器验收",
+      "description": "在桌面和移动端尺寸验证新增、完成、删除、筛选、刷新恢复与键盘操作",
+      "acceptanceCriteria": ["核心用户流程全部通过", "浏览器控制台没有未处理错误", "移动端页面可正常操作"],
+      "verification": {"command": "npm run build", "expected": "exit code 0，并记录浏览器验收结果"},
+      "status": "pending",
+      "icon": "🌐",
+      "dependencies": ["9", "10"]
+    },
+    {
+      "id": "12",
+      "title": "完成最终质量检查",
+      "description": "运行完整测试和生产构建，检查 README 使用说明及最终产出目录",
+      "acceptanceCriteria": ["所有自动测试通过", "生产构建成功", "README 包含安装、开发、测试和构建命令"],
+      "verification": {"command": "npm run verify", "expected": "测试和生产构建均通过，exit code 0"},
+      "status": "pending",
+      "icon": "🏁",
+      "dependencies": ["11"]
+    }
+  ]
+}

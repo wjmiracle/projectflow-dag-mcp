@@ -1,0 +1,14 @@
+node_modules/
+projectflow-mcp/node_modules/
+coverage/
+projectflow-mcp/coverage/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.json.lock
+*.tmp
+output/*
+!output/.gitkeep
+release/

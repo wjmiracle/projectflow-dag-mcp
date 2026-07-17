@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "projectflow": {
+      "command": "node",
+      "args": ["${extensionPath}${/}dist${/}projectflow-mcp.cjs"]
+    }
+  }
+}

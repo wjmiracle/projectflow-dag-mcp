@@ -1,0 +1,53 @@
+{
+  "$schema": "./projectflow.schema.json",
+  "schemaVersion": 2,
+  "name": "连连看抖音小游戏 — 技术开发工程图",
+  "nodes": [
+    {"id":"1","title":"初始化项目工程","description":"创建抖音小游戏项目，配置 Canvas 渲染环境、目录结构（src/scenes/utils/assets）、构建脚本","status":"pending","icon":"📁","dependencies":[]},
+    {"id":"2","title":"定义核心数据结构","description":"设计 TypeScript 类型：Tile(id/type/row/col/state)、Board(grid/size)、Level(config/target)、GameState","status":"pending","icon":"📐","dependencies":["1"]},
+    {"id":"3","title":"设计关卡配置格式","description":"定义关卡 JSON schema：棋盘尺寸、图案种类数、时间限制、目标分数、可用道具、解锁条件","status":"pending","icon":"📋","dependencies":["2"]},
+    {"id":"4","title":"实现本地存储模块","description":"封装 localStorage 工具：存取玩家进度、关卡星级、金币数量、道具背包、设置偏好","status":"pending","icon":"💾","dependencies":["2"]},
+    {"id":"5","title":"编写关卡配置数据","description":"创建 20 个关卡的配置文件：从 4x4 到 8x8 递增，图案种类 6→15 种，时间 120s→60s 递减","status":"pending","icon":"🗂️","dependencies":["3"]},
+
+    {"id":"6","title":"实现棋盘生成算法","description":"随机生成棋盘：保证每种图案成对出现、随机打散位置、填充到二维数组","status":"pending","icon":"🧮","dependencies":["2"]},
+    {"id":"7","title":"实现有解性校验","description":"生成棋盘后验证至少存在一对可消除配对，无解时自动重新打散直到有解","status":"pending","icon":"✅","dependencies":["6","8"]},
+    {"id":"8","title":"实现路径连通判定","description":"BFS/DFS 实现两点间路径搜索：直线连通、一折连通、两折连通三种情况判定","status":"pending","icon":"🔍","dependencies":["6"]},
+    {"id":"9","title":"实现消除匹配逻辑","description":"玩家选中两个相同图案后调用路径判定，匹配成功则消除、计分，失败则取消选中","status":"pending","icon":"💥","dependencies":["8"]},
+    {"id":"10","title":"实现死局检测","description":"每次消除后遍历剩余图案，检测是否还有可消除配对，死局时触发自动重排","status":"pending","icon":"🚫","dependencies":["8","9"]},
+    {"id":"11","title":"实现自动重排功能","description":"死局时将剩余图案收集并重新随机分配位置，保证重排后有解","status":"pending","icon":"🔀","dependencies":["7","10"]},
+    {"id":"12","title":"实现计分系统","description":"基础分+连击加成+时间奖励的分数计算公式，连击计数器，分数动画数值","status":"pending","icon":"🔢","dependencies":["9"]},
+    {"id":"13","title":"实现计时器逻辑","description":"倒计时控制器：开始/暂停/恢复，时间到触发游戏结束，最后10秒闪烁警告","status":"pending","icon":"⏱️","dependencies":["2"]},
+    {"id":"14","title":"实现游戏状态机","description":"状态流转：Loading→Ready→Playing→Paused→Win/Lose→Settlement，统一管理状态切换","status":"pending","icon":"🔄","dependencies":["9","12","13"]},
+
+    {"id":"15","title":"实现道具-提示功能","description":"扫描棋盘找到一对可消除图案，高亮闪烁提示玩家，3秒后自动取消高亮","status":"pending","icon":"💡","dependencies":["8","10"]},
+    {"id":"16","title":"实现道具-重排功能","description":"收集当前所有剩余图案，重新随机分配位置并播放打散动画，消耗一个重排道具","status":"pending","icon":"🔀","dependencies":["11"]},
+    {"id":"17","title":"实现道具-时间冻结","description":"激活后暂停倒计时10秒，冻结特效覆盖计时器，到期后恢复倒计时","status":"pending","icon":"❄️","dependencies":["13"]},
+    {"id":"18","title":"开发棋盘渲染组件","description":"Canvas 绘制网格底板、图案精灵、选中边框高亮、配对连线路径动画","status":"pending","icon":"🎨","dependencies":["6","14"]},
+    {"id":"19","title":"开发图案精灵系统","description":"加载图案图集(sprite sheet)、按类型裁切帧、支持普通/选中/消除三种显示状态","status":"pending","icon":"🖼️","dependencies":["18"]},
+    {"id":"20","title":"开发消除动画效果","description":"匹配成功时播放：连线绘制→图案缩放消失→粒子爆炸特效→分数飘字","status":"pending","icon":"✨","dependencies":["19","9"]},
+    {"id":"21","title":"开发顶部信息栏","description":"渲染关卡标题、倒计时进度条、当前分数、连击数显示、道具按钮栏","status":"pending","icon":"📊","dependencies":["12","13","18"]},
+    {"id":"22","title":"开发暂停弹窗组件","description":"暂停按钮→弹出遮罩弹窗（继续/重玩/退出）、暂停时冻结计时器和棋盘交互","status":"pending","icon":"⏸️","dependencies":["14","18"]},
+    {"id":"23","title":"开发结算弹窗组件","description":"显示星级评定(1-3星)动画、最终分数、用时、消除数，提供重玩/下一关/返回按钮","status":"pending","icon":"🏆","dependencies":["14","12"]},
+    {"id":"24","title":"开发道具栏UI","description":"底部道具按钮组：图标+剩余数量角标+冷却遮罩，点击触发对应道具逻辑","status":"pending","icon":"🧰","dependencies":["15","16","17","21"]},
+
+    {"id":"25","title":"开发主页场景","description":"游戏logo、开始按钮、关卡选择入口、设置入口，背景装饰动画","status":"pending","icon":"🏠","dependencies":["18"]},
+    {"id":"26","title":"开发关卡选择页","description":"滚动关卡列表/地图：显示关卡号、星级、锁定状态，点击进入对应关卡","status":"pending","icon":"🗺️","dependencies":["5","4","18"]},
+    {"id":"27","title":"组装游戏主场景","description":"整合棋盘+信息栏+道具栏+暂停按钮，绑定触摸事件到消除逻辑，完整游戏循环","status":"pending","icon":"🕹️","dependencies":["18","19","20","21","22","24"]},
+    {"id":"28","title":"实现场景切换管理","description":"主页→关卡选择→游戏→结算的场景流转，转场动画（淡入淡出/滑动）","status":"pending","icon":"🔀","dependencies":["25","26","27","23"]},
+    {"id":"29","title":"实现新手引导覆盖层","description":"前2关强制引导：半透明遮罩+手指指引动画+气泡提示，引导点击配对和使用道具","status":"pending","icon":"👆","dependencies":["27"]},
+    {"id":"30","title":"开发设置页面","description":"BGM开关、音效开关、音量滑块、清除缓存按钮，读写本地存储偏好","status":"pending","icon":"⚙️","dependencies":["4","25"]},
+    {"id":"31","title":"实现关卡解锁流程","description":"前一关达到1星以上自动解锁下一关，读取存储的星级数据，锁定未解锁关卡","status":"pending","icon":"🔓","dependencies":["4","23","26"]},
+    {"id":"32","title":"实现金币与道具获取","description":"通关奖励金币、金币购买道具、道具数量持久化，购买确认弹窗","status":"pending","icon":"💰","dependencies":["4","23","24"]},
+    {"id":"33","title":"开发加载页与资源预加载","description":"显示 loading 进度条，预加载图案图集/音频/关卡配置，加载完成后进入主页","status":"pending","icon":"⏳","dependencies":["19","25"]},
+
+    {"id":"34","title":"集成音效系统","description":"封装 AudioManager：播放/停止BGM，触发消除/连击/按钮/成功/失败音效，支持静音切换","status":"pending","icon":"🔊","dependencies":["27","30"]},
+    {"id":"35","title":"实现触摸交互优化","description":"防误触（两次点击间隔>100ms）、选中反馈震动、快速双击防护、多指触控忽略","status":"pending","icon":"👆","dependencies":["27"]},
+    {"id":"36","title":"屏幕适配与响应式","description":"适配 16:9/18:9/20:9 屏幕比例，刘海屏安全区域，Canvas 分辨率自适应，DPR 处理","status":"pending","icon":"📱","dependencies":["28"]},
+    {"id":"37","title":"性能优化","description":"减少 Canvas drawCall、对象池复用粒子/飘字、requestAnimationFrame 节流、内存泄漏排查","status":"pending","icon":"⚡","dependencies":["27","20"]},
+    {"id":"38","title":"核心算法单元测试","description":"测试棋盘生成有解性、路径判定正确性（直连/一折/两折）、死局检测、边界情况","status":"pending","icon":"🧪","dependencies":["7","8","10"]},
+    {"id":"39","title":"游戏流程集成测试","description":"完整走通：加载→主页→选关→游戏→消除→使用道具→通关→结算→下一关，验证状态流转","status":"pending","icon":"🔬","dependencies":["28","29","34"]},
+    {"id":"40","title":"关卡平衡性调试","description":"逐关测试难度曲线，调整时间/图案种类/棋盘尺寸参数，确保通关率在 60%-80%","status":"pending","icon":"⚖️","dependencies":["39"]},
+    {"id":"41","title":"Bug修复与边界处理","description":"修复测试中发现的问题：快速点击崩溃、暂停恢复异常、最后一对消除判定、空棋盘处理","status":"pending","icon":"🔧","dependencies":["38","39","40"]},
+    {"id":"42","title":"最终打包与验收","description":"构建生产版本，压缩资源，检查包体大小<4MB，真机全流程验收测试","status":"pending","icon":"📦","dependencies":["36","37","41"]}
+  ]
+}

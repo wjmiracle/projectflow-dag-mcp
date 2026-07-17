@@ -1,0 +1,6 @@
+description = "Show validated progress for a ProjectFlow graph"
+
+prompt = """
+Use the projectflow MCP server. Load the ProjectFlow graph at this path: {{args}}
+Then call status and give a concise report of completed, active, failed, blocked and ready nodes. Do not start or modify any task.
+"""

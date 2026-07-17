@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://projectflow.local/projectflow.schema.json",
+  "title": "ProjectFlow 工程图",
+  "type": "object",
+  "required": ["name", "nodes"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "workspace": { "type": "string" },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/node" }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["id", "title", "description", "status", "icon", "dependencies"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "status": { "enum": ["pending", "progress", "blocked", "failed", "done"] },
+        "icon": { "type": "string" },
+        "dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "acceptanceCriteria": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "verification": {
+          "type": "object",
+          "properties": {
+            "command": { "type": "string" },
+            "expected": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "attempts": { "type": "integer", "minimum": 0 },
+        "outputs": { "type": "array", "items": { "type": "string" } },
+        "resultSummary": { "type": "string" },
+        "verificationEvidence": { "type": "string" },
+        "failReason": { "type": "string" },
+        "blockReason": { "type": "string" },
+        "history": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": true
+    }
+  }
+}

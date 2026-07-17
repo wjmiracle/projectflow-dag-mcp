@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 22]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: projectflow-mcp/package-lock.json
+
+      - name: Install MCP dependencies
+        run: npm --prefix projectflow-mcp ci
+
+      - name: Build bundled MCP server
+        run: npm run build
+
+      - name: Run checks and tests
+        run: npm test
+
+      - name: Audit dependencies
+        run: npm --prefix projectflow-mcp audit --audit-level=high
